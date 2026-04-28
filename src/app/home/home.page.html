@@ -1,0 +1,38 @@
+<ion-header class="page-header" [translucent]="true">
+  <ion-toolbar>
+    <ion-title>Citas</ion-title>
+
+    <ion-buttons slot="end">
+      <ion-button routerLink="/settings" aria-label="Ir a configuraciones">
+        <ion-icon slot="icon-only" name="settings-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="home-content">
+  <div class="home-shell ion-padding">
+    <div class="top-divider"></div>
+
+    <app-quote-card
+      *ngIf="featuredQuote; else emptyState"
+      [quote]="featuredQuote"
+      [showDeleteAction]="settings.allowDeleteOnHome"
+      (deleteQuote)="onDeleteFromHome($event)"
+    ></app-quote-card>
+
+    <ng-template #emptyState>
+      <ion-card class="empty-card">
+        <ion-card-content>
+          No hay citas todavía. Agregá una desde gestión de citas.
+        </ion-card-content>
+      </ion-card>
+    </ng-template>
+  </div>
+
+  <ion-fab slot="fixed" vertical="bottom" horizontal="end">
+    <ion-fab-button routerLink="/quotes-management" aria-label="Ir a gestión de citas">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>

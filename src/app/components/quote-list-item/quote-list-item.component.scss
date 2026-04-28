@@ -1,0 +1,19 @@
+.quote-list-item {
+  --padding-start: 0;
+  --inner-padding-end: 0;
+}
+
+.quote-list-item__text {
+  margin: 0 0 12px;
+  color: #111111;
+  font-size: 14px;
+  line-height: 1.4;
+  white-space: normal;
+}
+
+.quote-list-item__author {
+  margin: 0;
+  color: #8a8a8a;
+  font-size: 12px;
+  text-align: right;
+}

@@ -1,0 +1,10 @@
+<ion-item lines="full" class="quote-list-item">
+  <ion-label>
+    <p class="quote-list-item__text">{{ quote.text }}</p>
+    <p class="quote-list-item__author">{{ quote.author }}</p>
+  </ion-label>
+
+  <ion-button fill="clear" slot="end" color="primary" (click)="removeQuote()" aria-label="Eliminar cita">
+    <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+  </ion-button>
+</ion-item>

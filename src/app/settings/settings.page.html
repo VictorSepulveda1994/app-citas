@@ -1,0 +1,16 @@
+<ion-header class="page-header" [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Configuraciones</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="settings-content ion-padding">
+  <app-settings-toggle
+    label="Permitir eliminar citas en el inicio"
+    [checked]="settings.allowDeleteOnHome"
+    (checkedChange)="onHomeDeleteToggle($event)"
+  ></app-settings-toggle>
+</ion-content>

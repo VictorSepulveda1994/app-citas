@@ -1,0 +1,42 @@
+<ion-card class="quote-form-card">
+  <ion-card-header>
+    <ion-card-title>Crea una nueva cita</ion-card-title>
+  </ion-card-header>
+
+  <ion-card-content>
+    <form [formGroup]="quoteForm" (ngSubmit)="submit()">
+      <ion-list lines="none">
+        <ion-item>
+          <ion-label position="stacked">Cita</ion-label>
+          <ion-textarea
+            formControlName="text"
+            autoGrow="true"
+            placeholder="Escribí una cita motivadora"
+          ></ion-textarea>
+        </ion-item>
+        <ion-note color="danger" *ngIf="quoteForm.controls.text.touched && quoteForm.controls.text.errors?.['required']">
+          La cita es obligatoria.
+        </ion-note>
+        <ion-note color="danger" *ngIf="quoteForm.controls.text.touched && quoteForm.controls.text.errors?.['minlength']">
+          La cita debe tener al menos 5 caracteres.
+        </ion-note>
+
+        <ion-item>
+          <ion-label position="stacked">Autor</ion-label>
+          <ion-input formControlName="author" placeholder="Ej: Mahatma Gandhi"></ion-input>
+        </ion-item>
+        <ion-note color="danger" *ngIf="quoteForm.controls.author.touched && quoteForm.controls.author.errors?.['required']">
+          El autor es obligatorio.
+        </ion-note>
+        <ion-note color="danger" *ngIf="quoteForm.controls.author.touched && quoteForm.controls.author.errors?.['minlength']">
+          El autor debe tener al menos 2 caracteres.
+        </ion-note>
+      </ion-list>
+
+      <ion-button type="submit" fill="clear" class="submit-button">
+        AGREGAR
+        <ion-icon slot="end" name="add"></ion-icon>
+      </ion-button>
+    </form>
+  </ion-card-content>
+</ion-card>

@@ -1,0 +1,328 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Informe Técnico - App Citas
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\documentclass[12pt, a4paper]{article}
+
+%----------------------------------------------------------------------------------------
+%   PAQUETES
+%----------------------------------------------------------------------------------------
+
+\usepackage[spanish]{babel}
+\usepackage{fontspec}
+\usepackage{setspace}
+\usepackage{graphicx}
+\usepackage{geometry}
+\usepackage{amsmath}
+\usepackage{minted}
+\usepackage{hyperref}
+\usepackage{titlesec}
+\usepackage{float}
+
+%----------------------------------------------------------------------------------------
+%   CONFIGURACIÓN
+%----------------------------------------------------------------------------------------
+
+\setmainfont{Arial}
+\setsansfont{Arial}
+\setmonofont{Courier New}
+
+\setstretch{1.15}
+
+\geometry{
+    a4paper,
+    left=2.5cm,
+    right=2.5cm,
+    top=2.5cm,
+    bottom=3cm
+}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    urlcolor=cyan,
+    pdftitle={Informe Técnico - App Citas},
+    pdfauthor={Víctor Sepúlveda},
+}
+
+\usemintedstyle{friendly}
+\setminted{
+    fontsize=\small,
+    linenos,
+    frame=lines,
+    breaklines,
+    tabsize=2
+}
+
+\setlength{\parskip}{0.5em}
+\setlength{\parindent}{0em}
+
+\titleformat{\section}{\Large\bfseries}{\thesection}{1em}{}
+\titleformat{\subsection}{\large\bfseries}{\thesubsection}{1em}{}
+
+\title{}
+\author{}
+\date{}
+
+\begin{document}
+
+\begin{titlepage}
+    \centering
+
+    \begin{minipage}[t]{0.45\textwidth}
+        \raggedright
+        % Subir archivo logo1.png a Overleaf o eliminar este bloque si no se utilizará.
+        \includegraphics[width=4.5cm]{logo1.png}
+    \end{minipage}
+    \hfill
+
+    \vspace{4cm}
+
+    {\Huge\bfseries Taller de Desarrollo de Aplicaciones Híbridas}\\[0.5cm]
+    {\LARGE\bfseries Informe Técnico: App Citas}\\[2cm]
+
+    \vfill
+
+    \begin{flushleft}
+    \large
+    \textbf{Estudiante:} Víctor Sepúlveda \\[0.5cm]
+    \textbf{Fecha:} \today \\[0.5cm]
+    \textbf{Repositorio:} \href{https://github.com/VictorSepulveda1994/app-citas}{github.com/VictorSepulveda1994/app-citas}
+    \end{flushleft}
+
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+\section{Creación del proyecto Ionic + Angular}
+
+Para desarrollar la aplicación \texttt{App Citas}, se utilizó Ionic con Angular como base tecnológica. Esta combinación permite construir una aplicación híbrida con una interfaz orientada a dispositivos móviles y una estructura modular basada en componentes, páginas y servicios.
+
+El proyecto se diseñó para cumplir con los requerimientos del taller, especialmente en los siguientes aspectos:
+
+\begin{itemize}
+    \item navegación entre páginas mediante Angular Router;
+    \item comunicación entre componentes con \texttt{@Input} y \texttt{@Output};
+    \item validación de formularios;
+    \item persistencia local de configuraciones y citas;
+    \item uso del ciclo de vida de Ionic y Angular.
+\end{itemize}
+
+\section{Estructura de la solución}
+
+La solución se organizó en páginas, componentes, modelos y servicios para separar responsabilidades y facilitar el mantenimiento del código.
+
+\subsection{Páginas principales}
+
+\begin{itemize}
+    \item \textbf{Home:} muestra una cita aleatoria y permite navegar a gestión de citas y configuración.
+    \item \textbf{Quotes Management:} permite agregar y eliminar citas.
+    \item \textbf{Settings:} permite configurar si se puede eliminar una cita desde la pantalla de inicio.
+\end{itemize}
+
+\subsection{Componentes reutilizables}
+
+\begin{itemize}
+    \item \texttt{quote-card}: muestra la cita destacada en la pantalla principal.
+    \item \texttt{quote-form}: formulario para registrar nuevas citas.
+    \item \texttt{quote-list-item}: representa una cita dentro del listado.
+    \item \texttt{settings-toggle}: controla la preferencia principal de la aplicación.
+\end{itemize}
+
+\subsection{Servicios}
+
+\begin{itemize}
+    \item \texttt{QuotesService}: centraliza la gestión de citas y su persistencia.
+    \item \texttt{SettingsService}: administra la configuración persistente mediante Preferences.
+    \item \texttt{SqliteService}: encapsula la disponibilidad de SQLite en entorno nativo.
+\end{itemize}
+
+\section{Diseño de la interfaz gráfica}
+
+La interfaz se construyó siguiendo el prototipo entregado en la evaluación.
+
+\subsection{Pantalla de inicio}
+
+La pantalla principal muestra una cita destacada con su autor. Además, incorpora un botón de acceso a configuración y un botón flotante para navegar a la gestión de citas.
+
+\begin{figure}[H]
+    \centering
+    % Reemplazar por captura real de la app en funcionamiento.
+    \includegraphics[width=0.55\textwidth]{captura-home.png}
+    \caption{Pantalla de inicio de App Citas.}
+\end{figure}
+
+\subsection{Pantalla de gestión de citas}
+
+Esta pantalla incluye un formulario en la parte superior y un listado dinámico de citas en la parte inferior. Cada registro puede ser eliminado desde la misma interfaz.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.55\textwidth]{captura-gestion.png}
+    \caption{Pantalla de gestión de citas.}
+\end{figure}
+
+\subsection{Pantalla de configuración}
+
+La pantalla de configuración permite activar o desactivar la opción de eliminar citas desde la pantalla de inicio.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.55\textwidth]{captura-settings.png}
+    \caption{Pantalla de configuración.}
+\end{figure}
+
+\section{Comunicación entre componentes}
+
+Uno de los criterios relevantes del taller fue demostrar comunicación entre componentes mediante \texttt{@Input} y \texttt{@Output}.
+
+\subsection{Uso de \texttt{@Input}}
+
+Se utilizó \texttt{@Input} para enviar información desde las páginas hacia los componentes hijos. Por ejemplo, el componente \texttt{quote-card} recibe la cita que debe renderizar y también recibe si la acción de eliminación debe mostrarse o no.
+
+\begin{minted}[label=src/app/components/quote-card/quote-card.component.ts]{typescript}
+@Input({ required: true }) quote!: Quote;
+@Input() showDeleteAction = false;
+\end{minted}
+
+\subsection{Uso de \texttt{@Output}}
+
+Se utilizó \texttt{@Output} para emitir eventos desde los componentes hijos hacia las páginas contenedoras. Por ejemplo, el componente \texttt{quote-form} emite el evento de envío del formulario cuando los datos son válidos.
+
+\begin{minted}[label=src/app/components/quote-form/quote-form.component.ts]{typescript}
+@Output() quoteSubmitted = new EventEmitter<{ text: string; author: string }>();
+\end{minted}
+
+De la misma forma, \texttt{quote-list-item} emite el identificador de una cita cuando el usuario solicita eliminarla.
+
+\section{Validaciones del formulario}
+
+El formulario de ingreso de citas fue implementado con validaciones para asegurar la integridad de los datos ingresados.
+
+Las reglas aplicadas fueron:
+
+\begin{itemize}
+    \item el campo de la cita es obligatorio;
+    \item la cita debe tener al menos 5 caracteres;
+    \item el autor es obligatorio;
+    \item el autor debe tener al menos 2 caracteres.
+\end{itemize}
+
+Cuando una validación falla, la interfaz muestra mensajes visibles y bloquea el envío del formulario.
+
+\begin{minted}[label=src/app/components/quote-form/quote-form.component.ts]{typescript}
+quoteForm = this.formBuilder.group({
+  text: ['', [Validators.required, Validators.minLength(5)]],
+  author: ['', [Validators.required, Validators.minLength(2)]],
+});
+\end{minted}
+
+\section{Persistencia de configuraciones con Preferences}
+
+La configuración de la aplicación se almacena con \texttt{@capacitor/preferences}. Esto permite conservar la opción relacionada con la eliminación de citas desde la pantalla de inicio incluso después de cerrar y volver a abrir la aplicación.
+
+\begin{minted}[label=src/app/services/settings.service.ts]{typescript}
+await Preferences.set({
+  key: SETTINGS_KEY,
+  value: JSON.stringify(nextSettings),
+});
+\end{minted}
+
+Este enfoque fue adecuado porque la configuración es pequeña, simple y no requiere una estructura relacional.
+
+\section{Persistencia de citas con SQLite y estrategia de fallback}
+
+Para las citas se implementó una estrategia híbrida:
+
+\begin{itemize}
+    \item en \textbf{Android/iOS nativo}, la aplicación utiliza SQLite real mediante \texttt{@capacitor-community/sqlite};
+    \item en \textbf{entorno web}, se utiliza \texttt{@capacitor/preferences} como alternativa persistente.
+\end{itemize}
+
+Esta decisión se adoptó porque la evaluación permite dejar la lógica de SQLite implementada aunque no siempre se ejecute en navegador, y también acepta Preferences como alternativa cuando existen limitaciones de compatibilidad en web.
+
+\begin{minted}[label=src/app/services/sqlite.service.ts]{typescript}
+private async initializeInternal(): Promise<boolean> {
+  try {
+    if (this.platform === 'web') {
+      return false;
+    }
+
+    return Capacitor.isPluginAvailable('CapacitorSQLite');
+  } catch (error) {
+    console.warn('SQLite initialization failed, using fallback storage.', error);
+    return false;
+  }
+}
+\end{minted}
+
+Además, \texttt{QuotesService} mantiene la misma interfaz pública sin importar el medio de persistencia, lo que facilita el cambio entre SQLite y Preferences sin afectar las páginas ni los componentes.
+
+\section{Uso del ciclo de vida de Ionic y Angular}
+
+Se utilizaron ciclos de vida para inicializar datos y refrescar el contenido cuando una pantalla vuelve a entrar en foco.
+
+En la página principal se utilizó \texttt{ionViewWillEnter()} para cargar la configuración y obtener una cita destacada actualizada cada vez que el usuario vuelve a la vista.
+
+\begin{minted}[label=src/app/home/home.page.ts]{typescript}
+async ionViewWillEnter(): Promise<void> {
+  await Promise.all([
+    this.quotesService.initialize(),
+    this.settingsService.initialize(),
+  ]);
+
+  this.refreshView();
+}
+\end{minted}
+
+Este enfoque permitió mantener la interfaz sincronizada con los cambios realizados en otras pantallas.
+
+\section{Fragmentos de código relevantes}
+
+En esta sección se recomienda incorporar capturas del código real utilizado en el proyecto, especialmente de los fragmentos asociados a los criterios de evaluación:
+
+\begin{itemize}
+    \item uso de \texttt{@Input};
+    \item uso de \texttt{@Output};
+    \item validaciones del formulario;
+    \item uso de \texttt{*ngFor} en el listado de citas;
+    \item servicio de configuraciones con Preferences;
+    \item servicio de citas y lógica de persistencia;
+    \item uso del ciclo de vida.
+\end{itemize}
+
+\section{Dificultades encontradas}
+
+Durante el desarrollo se presentaron las siguientes dificultades:
+
+\begin{enumerate}
+    \item \textbf{Persistencia en navegador y entorno nativo:} SQLite en entorno web puede requerir configuraciones adicionales. Para evitar dependencias innecesarias en navegador, se decidió utilizar Preferences como alternativa en web y dejar SQLite para entorno nativo.
+    \item \textbf{Selección de cita aleatoria:} inicialmente la pantalla principal mostraba siempre la primera cita. Se corrigió la lógica para elegir una cita aleatoria y evitar repeticiones consecutivas cuando existe más de una opción.
+    \item \textbf{Separación de responsabilidades:} fue necesario distribuir la lógica entre páginas, componentes y servicios para cumplir correctamente con el criterio de reutilización y comunicación entre componentes.
+\end{enumerate}
+
+\section{Reflexión final}
+
+\paragraph{¿Qué problemas tuve?}
+Los principales desafíos estuvieron relacionados con la persistencia de datos en distintos entornos y con la necesidad de mantener una arquitectura clara, reutilizable y fácil de justificar en el informe.
+
+\paragraph{¿Cómo puedo mejorar?}
+\begin{itemize}
+    \item incorporar pruebas unitarias para componentes y servicios;
+    \item mejorar aún más la experiencia de usuario mediante confirmaciones visuales y retroalimentación al guardar o eliminar citas;
+    \item personalizar íconos y splash screen para fortalecer la identidad visual del proyecto.
+\end{itemize}
+
+\paragraph{¿En qué necesito ayuda?}
+\begin{itemize}
+    \item profundizar en la integración nativa completa de SQLite en Android;
+    \item mejorar la automatización de pruebas en aplicaciones híbridas con Ionic y Angular;
+    \item fortalecer la documentación técnica para entregas académicas y profesionales.
+\end{itemize}
+
+\section{Conclusión}
+
+App Citas cumple con los requerimientos principales del taller: navegación entre páginas, gestión de citas, validación de formularios, configuración persistente, uso de \texttt{@Input}/\texttt{@Output}, utilización de ciclos de vida y persistencia local. La solución fue diseñada para funcionar correctamente en entorno web y, además, dejar preparada la lógica de SQLite para ejecución nativa.
+
+\end{document}

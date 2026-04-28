@@ -1,0 +1,20 @@
+<ion-header class="page-header" [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Gestión de citas</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="management-content ion-padding">
+  <app-quote-form (quoteSubmitted)="onQuoteSubmitted($event)"></app-quote-form>
+
+  <ion-list lines="full" class="quotes-list">
+    <app-quote-list-item
+      *ngFor="let quote of quotes"
+      [quote]="quote"
+      (remove)="onRemoveQuote($event)"
+    ></app-quote-list-item>
+  </ion-list>
+</ion-content>

@@ -1,0 +1,8 @@
+.settings-toggle-item {
+  --padding-start: 0;
+  --inner-padding-end: 0;
+}
+
+ion-toggle {
+  --track-background-checked: var(--ion-color-primary);
+}
