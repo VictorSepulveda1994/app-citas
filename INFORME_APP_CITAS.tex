@@ -196,6 +196,14 @@ Se utilizó \texttt{@Output} para emitir eventos desde los componentes hijos hac
 
 De la misma forma, \texttt{quote-list-item} emite el identificador de una cita cuando el usuario solicita eliminarla.
 
+\begin{minted}[label=src/app/components/quote-list-item/quote-list-item.component.ts]{typescript}
+@Output() remove = new EventEmitter<string>();
+
+removeQuote(): void {
+  this.remove.emit(this.quote.id);
+}
+\end{minted}
+
 \section{Validaciones del formulario}
 
 El formulario de ingreso de citas fue implementado con validaciones para asegurar la integridad de los datos ingresados.
@@ -212,7 +220,7 @@ Las reglas aplicadas fueron:
 Cuando una validación falla, la interfaz muestra mensajes visibles y bloquea el envío del formulario.
 
 \begin{minted}[label=src/app/components/quote-form/quote-form.component.ts]{typescript}
-quoteForm = this.formBuilder.group({
+readonly quoteForm = this.formBuilder.nonNullable.group({
   text: ['', [Validators.required, Validators.minLength(5)]],
   author: ['', [Validators.required, Validators.minLength(2)]],
 });
@@ -259,6 +267,16 @@ private async initializeInternal(): Promise<boolean> {
 
 Además, \texttt{QuotesService} mantiene la misma interfaz pública sin importar el medio de persistencia, lo que facilita el cambio entre SQLite y Preferences sin afectar las páginas ni los componentes.
 
+El servicio también contempla una migración suave desde un almacenamiento local previo. Si existieran citas heredadas desde \texttt{localStorage}, estas se copian al almacenamiento activo durante la inicialización para no perder información del usuario.
+
+\begin{minted}[label=src/app/settings/settings.page.html]{html}
+<app-settings-toggle
+  label="Permitir eliminar citas en el inicio"
+  [checked]="settings.allowDeleteOnHome"
+  (checkedChange)="onHomeDeleteToggle($event)">
+</app-settings-toggle>
+\end{minted}
+
 \section{Uso del ciclo de vida de Ionic y Angular}
 
 Se utilizaron ciclos de vida para inicializar datos y refrescar el contenido cuando una pantalla vuelve a entrar en foco.
@@ -278,9 +296,26 @@ async ionViewWillEnter(): Promise<void> {
 
 Este enfoque permitió mantener la interfaz sincronizada con los cambios realizados en otras pantallas.
 
+De manera complementaria, la pantalla de configuración también utiliza \texttt{ionViewWillEnter()} para recuperar el estado persistido cuando la vista vuelve a mostrarse.
+
+\begin{minted}[label=src/app/settings/settings.page.ts]{typescript}
+async ionViewWillEnter(): Promise<void> {
+  await this.settingsService.initialize();
+  this.settings = this.settingsService.snapshot;
+}
+\end{minted}
+
 \section{Fragmentos de código relevantes}
 
 En esta sección se recomienda incorporar capturas del código real utilizado en el proyecto, especialmente de los fragmentos asociados a los criterios de evaluación:
+
+\begin{minted}[label=src/app/quotes-management/quotes-management.page.html]{html}
+<app-quote-list-item
+  *ngFor="let quote of quotes"
+  [quote]="quote"
+  (remove)="onRemoveQuote($event)">
+</app-quote-list-item>
+\end{minted}
 
 \begin{itemize}
     \item uso de \texttt{@Input};
